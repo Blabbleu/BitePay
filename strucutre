@@ -1,0 +1,95 @@
+dineflow/
+├─ apps/
+│  ├─ web/                     # Next.js (Customer + Console UIs)
+│  │  ├─ src/
+│  │  │  ├─ app/
+│  │  │  │  ├─ (customer)/    # Public dine-in experience
+│  │  │  │  │  ├─ layout.tsx
+│  │  │  │  │  ├─ menu/ page.tsx
+│  │  │  │  │  ├─ cart/ page.tsx
+│  │  │  │  │  └─ checkout/ page.tsx
+│  │  │  │  ├─ (console)/     # Shared Store/Admin console
+│  │  │  │  │  ├─ layout.tsx
+│  │  │  │  │  ├─ kds/ page.tsx
+│  │  │  │  │  ├─ tables/ page.tsx
+│  │  │  │  │  ├─ payments/ page.tsx
+│  │  │  │  │  └─ admin/      # RBAC-gated
+│  │  │  │  │     ├─ catalog/ page.tsx
+│  │  │  │  │     └─ users/   page.tsx
+│  │  │  ├─ entities/         # Frontend domain models (TS types only)
+│  │  │  ├─ features/
+│  │  │  │  ├─ cart/
+│  │  │  │  ├─ orders/
+│  │  │  │  ├─ sessions/
+│  │  │  │  └─ payments/      # Talks only to REST SDK (ports)
+│  │  │  ├─ shared/
+│  │  │  │  ├─ ui/            # Tailwind/shadcn components
+│  │  │  │  ├─ hooks/
+│  │  │  │  └─ lib/           # fetcher, auth client, zod schemas
+│  │  │  ├─ providers/        # i18n, theme, auth context
+│  │  │  └─ styles/
+│  │  ├─ public/
+│  │  ├─ tests/               # Playwright + React Testing Library
+│  │  ├─ next.config.mjs
+│  │  └─ package.json
+│  │
+│  └─ api/                    # Spring Boot (hexagonal)
+│     ├─ build.gradle.kts
+│     ├─ src/
+│     │  ├─ main/
+│     │  │  ├─ java/com/dineflow/
+│     │  │  │  ├─ application/            # Use-cases (services)
+│     │  │  │  │  ├─ orders/
+│     │  │  │  │  ├─ sessions/
+│     │  │  │  │  ├─ payments/
+│     │  │  │  │  └─ catalog/
+│     │  │  │  ├─ domain/                 # Entities, value objects, aggregates
+│     │  │  │  │  ├─ common/
+│     │  │  │  │  ├─ order/
+│     │  │  │  │  ├─ session/
+│     │  │  │  │  └─ payment/
+│     │  │  │  ├─ ports/                  # Interfaces (inbound/outbound)
+│     │  │  │  │  ├─ inbound/             # Controllers talk to these
+│     │  │  │  │  └─ outbound/            # Repos, PaymentProvider, EventBus
+│     │  │  │  ├─ adapters/
+│     │  │  │  │  ├─ inbound/
+│     │  │  │  │  │  ├─ rest/             # Controllers (DTO ↔ domain mapping)
+│     │  │  │  │  └─ outbound/
+│     │  │  │  │     ├─ persistence/      # JPA repositories (Postgres + RLS)
+│     │  │  │  │     ├─ payments/         # Stripe, PayPal, TiloPay, Bank
+│     │  │  │  │     └─ messaging/        # (future) Kafka/Rabbit
+│     │  │  │  ├─ config/                 # Spring config, security, tenancy
+│     │  │  │  └─ shared/                 # Mappers, error handling
+│     │  │  └─ resources/
+│     │  │     ├─ application.yml
+│     │  │     └─ db/migration/           # Flyway (Vxxx__*.sql)
+│     │  └─ test/                         # Unit + slice + integration tests
+│     └─ README.md
+│
+├─ packages/
+│  ├─ ts-sdk/                 # Typed REST client used by web (openapi-gen)
+│  ├─ shared-types/           # Shared TS types & zod schemas
+│  └─ eslint-config/          # Centralized lint rules
+│
+├─ docs/
+│  ├─ ADRs/                   # Architecture Decision Records
+│  ├─ api/                    # OpenAPI yaml + postman collection
+│  └─ runbooks/               # On-call, releases, webhooks, RLS notes
+│
+├─ infra/
+│  ├─ terraform/              # VPC, DB, buckets, secrets, DNS, CDN
+│  ├─ k8s/                    # Deployments, HPAs, ingress, certs
+│  └─ github-actions/         # Reusable actions (OIDC to cloud)
+│
+├─ .github/
+│  └─ workflows/
+│     ├─ web-ci.yml           # Lint, typecheck, unit tests, build
+│     ├─ api-ci.yml           # Unit + integration tests, build image
+│     ├─ api-deploy.yml       # Tag → deploy to staging/prod
+│     └─ compliance.yml       # SCA/secret scan/trivy
+├─ Makefile                   # `make dev`, `make test`, `make migrate`
+├─ docker-compose.yml         # Local dev (web, api, postgres, mailhog)
+├─ CODEOWNERS
+├─ CONTRIBUTING.md
+├─ LICENSE
+└─ README.md

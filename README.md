@@ -1,121 +1,164 @@
-🌐 Frontend (Customer & Admin Web App)
+# 🍽️ DineFlow – Dine-In Ordering & Payments Platform
 
-Frameworks & Libraries
+**DineFlow** is a multi-tenant SaaS solution for restaurants to enable QR-code ordering, kitchen display (KDS), and online/offline payments.  
+Built with **Next.js (React/TS)** and **Spring Boot (Java)** following **SOLID** and **Clean Architecture** principles.
 
-Next.js (App Router, TypeScript) → modern React framework for UI + routing
+---
 
-React 18 → core UI library
+## ✨ Features
 
-Tailwind CSS → utility-first styling (fast, responsive design)
+- **Customer Flow**: Scan QR → Join table session → Browse menu → Add to cart → Submit orders → Pay online (Stripe, TiloPay, PayPal, BAC, etc.) or offline (cash/debit).
+- **Console (Store/Admin)**: Unified dashboard for staff, kitchen orders, payments, and session management.
+- **Multi-Tenant**: White-label branding, per-tenant config, data isolation with Postgres RLS.
+- **Pluggable Payments**: Stripe, PayPal, TiloPay, BAC Credomatic adapters.
+- **Observability**: Health checks, metrics, logs, structured events.
+- **Compliance**: PCI-light via hosted checkout (SAQ-A), GDPR/CPPA-aligned practices.
 
-React Query / TanStack Query (optional) → data fetching & caching from API
+---
 
-NextAuth.js (future) → authentication for admin/staff dashboard
+## 🏗️ Architecture
 
-Zod (optional) → client-side schema validation
+```
+dineflow/
+├─ apps/
+│  ├─ web/     # Next.js frontend (Customer + Console UIs)
+│  └─ api/     # Spring Boot backend (hexagonal architecture)
+├─ packages/   # Shared TS SDK, types, lint rules
+├─ docs/       # ADRs, API specs, runbooks
+├─ infra/      # Terraform/K8s manifests, GitHub Actions
+└─ Makefile    # Dev commands (make dev, make test, make migrate)
+```
 
-Tools
+### Backend (Spring Boot)
+- `domain/` → entities, value objects
+- `application/` → use cases (services)
+- `ports/` → inbound/outbound contracts
+- `adapters/` → REST controllers, JPA repos, payment providers
+- `config/` → Spring configuration, tenancy, security
 
-Vercel (or Netlify) → deployment, serverless hosting
+### Frontend (Next.js App Router)
+- `(customer)` route group → dine-in experience
+- `(console)` route group → store/admin console
+- `features/*` → cart, sessions, payments
+- `shared/ui` → Tailwind + shadcn/ui components
+- `packages/ts-sdk` → generated API client (OpenAPI)
 
-ESLint + Prettier → linting & formatting
+---
 
-Playwright (optional) → end-to-end testing
+## 💳 Payments
 
-⚙️ Backend (API & Business Logic)
+Payments are **pluggable** via the `PaymentProvider` interface:
 
-Framework
+```java
+public interface PaymentProvider {
+  CheckoutSession createCheckout(CreateCheckoutCommand cmd);
+  PaymentResult   handleWebhook(WebhookPayload payload, String signature);
+  RefundResult    refund(RefundCommand cmd);
+}
+```
 
-Spring Boot 3 (Java 21) → backend framework (REST API, controllers, dependency injection)
+Adapters implement this port:
 
-Core Modules
+```
+adapters/outbound/payments/
+├─ stripe/StripePaymentProvider.java
+├─ paypal/PayPalPaymentProvider.java
+├─ tilopay/TiloPayPaymentProvider.java
+└─ bac/BacPaymentProvider.java
+```
 
-Spring Web → REST controllers (/api/menu, /api/orders, /api/checkout)
+Per-tenant configs (keys, webhook secrets) are stored securely and resolved at runtime.
 
-Spring Validation → DTO validation with annotations
+---
 
-Spring Data JPA + Hibernate → ORM for PostgreSQL
+## 🛠️ Local Development
 
-Flyway → database migrations
+### Prerequisites
+- Node.js 20+
+- Java 21 + Maven/Gradle
+- Docker (for Postgres + Mailhog)
 
-Spring Security (future) → JWT or session auth for admin routes
+### Clone & Install
+```bash
+git clone https://github.com/your-org/dineflow.git
+cd dineflow
+```
 
-Stripe Java SDK → payments integration
+### Start services
+```bash
+# Run Postgres, Mailhog, API, Web
+docker-compose up -d
 
-Optional
+# Start backend
+cd apps/api
+./mvnw spring-boot:run
 
-Springdoc OpenAPI → auto-generate Swagger UI for API docs
+# Start frontend
+cd ../web
+pnpm install
+pnpm dev
+```
 
-MapStruct (optional) → mapping entities ↔ DTOs
+Visit:
+- Frontend → http://localhost:3000
+- Backend API → http://localhost:8080
+- Mailhog → http://localhost:8025
 
-🗄 Database & Persistence
+---
 
-PostgreSQL (primary DB) → menu, orders, options, payments
+## 📦 Database & Migrations
 
-Docker Compose → local Postgres setup
+- Postgres with **Row Level Security (RLS)** per tenant
+- Flyway migrations in `apps/api/src/main/resources/db/migration`
 
-pgAdmin / TablePlus → DB inspection
+Apply migrations:
+```bash
+make migrate
+```
 
-JSONB fields → flexible storage for order choices
+---
 
-💳 Payments
+## ✅ Testing
 
-Stripe Checkout (hosted) → handles PCI compliance, Apple Pay, Google Pay
+- **Unit tests**: JUnit (backend), Vitest/RTL (frontend)
+- **Integration**: Testcontainers for Postgres, WireMock for payment APIs
+- **E2E**: Playwright for customer flow (QR → cart → checkout)
 
-Stripe Webhooks → confirm payment → mark order paid
+Run all:
+```bash
+make test
+```
 
-Stripe Dashboard → manage test/live keys, monitor payments
+---
 
-🔧 Infrastructure & DevOps
+## 🚀 Deployment
 
-Docker → containerize DB & optional API
+- **CI/CD**: GitHub Actions workflows under `.github/workflows/`
+- **Infra**: Terraform for cloud infra, K8s manifests in `infra/k8s`
+- **Hosting**: 
+  - Frontend → Vercel (Next.js)
+  - Backend → Fly.io / AWS / Render
+  - Database → Managed Postgres (RDS, Supabase, Neon)
 
-GitHub Actions → CI/CD (lint, build, test)
+---
 
-Vercel → frontend hosting (Next.js)
+## 📖 Docs
 
-Render / Fly.io / AWS ECS → backend hosting (Spring Boot)
+- [docs/ADRs](docs/ADRs) → Architecture decisions
+- [docs/api/openapi.yaml](docs/api/openapi.yaml) → API spec
+- [docs/runbooks](docs/runbooks) → Incident handling, webhook retries, RLS policies
 
-Managed Postgres → Neon / Supabase / AWS RDS
+---
 
-🧑‍💻 Developer Experience
+## 🤝 Contributing
 
-Java 21 + Gradle (Kotlin DSL) → build tool for API
+1. Fork & branch from `main`
+2. Run `make dev` and verify tests pass
+3. Follow [CONTRIBUTING.md](CONTRIBUTING.md)
+4. Submit a PR with a clear description
 
-Node.js 20+ → frontend dev
+---
 
-pnpm or npm → package manager for web
+## 📜 License
 
-Lombok → boilerplate reduction in Spring
-
-ESLint / Prettier → coding standards
-
-Hot reload:
-
-Frontend → Turbopack (next dev --turbo)
-
-Backend → Spring DevTools
-
-🚀 Roadmap Extras (Future Enhancements)
-
-QR code ordering → generate QR for /menu?table=12
-
-Stripe Payment Element → embedded card entry instead of redirect
-
-Redis → cache hot menu items / store active carts
-
-Kafka / RabbitMQ → order events → notify kitchen displays
-
-Prometheus + Grafana → metrics & monitoring
-
-✅ In short, your tech stack is:
-
-Frontend: Next.js + TypeScript + Tailwind
-
-Backend: Spring Boot + JPA + Stripe SDK
-
-Database: PostgreSQL (+ Flyway migrations)
-
-Payments: Stripe Checkout + Webhooks
-
-Infra: Docker, Vercel (web), Render/Fly.io (API), GitHub Actions (CI/CD)
+MIT © Your Company
