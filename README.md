@@ -1,6 +1,6 @@
-# 🍽️ DineFlow – Dine-In Ordering & Payments Platform
+# 🍽️ Tally – Dine-In Ordering & Payments Platform
 
-**DineFlow** is a multi-tenant SaaS solution for restaurants to enable QR-code ordering, kitchen display (KDS), and online/offline payments.  
+**Tally** is a multi-tenant SaaS solution for restaurants to enable QR-code ordering, kitchen display (KDS), and online/offline payments.  
 Built with **Next.js (React/TS)** and **Spring Boot (Java)** following **SOLID** and **Clean Architecture** principles.
 
 ---
@@ -19,7 +19,7 @@ Built with **Next.js (React/TS)** and **Spring Boot (Java)** following **SOLID**
 ## 🏗️ Architecture
 
 ```
-dineflow/
+tally/
 ├─ apps/
 │  ├─ web/     # Next.js frontend (Customer + Console UIs)
 │  └─ api/     # Spring Boot backend (hexagonal architecture)
@@ -135,7 +135,7 @@ make test
 
 - **CI/CD**: GitHub Actions workflows under `.github/workflows/`
 - **Infra**: Terraform for cloud infra, K8s manifests in `infra/k8s`
-- **Hosting**: 
+- **Hosting**:
   - Frontend → Vercel (Next.js)
   - Backend → Fly.io / AWS / Render
   - Database → Managed Postgres (RDS, Supabase, Neon)
@@ -144,9 +144,9 @@ make test
 
 ## 📖 Docs
 
-- [docs/ADRs](docs/ADRs) → Architecture decisions
-- [docs/api/openapi.yaml](docs/api/openapi.yaml) → API spec
-- [docs/runbooks](docs/runbooks) → Incident handling, webhook retries, RLS policies
+- `docs/ADRs` → Architecture decisions
+- `docs/api/openapi.yaml` → API spec
+- `docs/runbooks` → Incident handling, webhook retries, RLS policies
 
 ---
 
@@ -154,7 +154,7 @@ make test
 
 1. Fork & branch from `main`
 2. Run `make dev` and verify tests pass
-3. Follow [CONTRIBUTING.md](CONTRIBUTING.md)
+3. Follow `CONTRIBUTING.md`
 4. Submit a PR with a clear description
 
 ---

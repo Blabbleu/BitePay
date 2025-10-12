@@ -1,0 +1,21 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/postgres?currentSchema=tally
+    username: postgres
+    password: 230571
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: none   # Flyway manages schema
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        default_schema: tally
+        format_sql: true
+    show-sql: true
+
+  flyway:
+    enabled: true
+    schemas: tally
+    locations: classpath:db/migration
