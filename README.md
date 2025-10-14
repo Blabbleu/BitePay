@@ -1,4 +1,4 @@
-# Tally - Dine-In Ordering & Payments Platform
+# Tally - Dine-In Ordering & Payment Platform
 
 **Tally** is a multi-tenant SaaS solution for restaurants to enable QR-code ordering, kitchen display (KDS), and online/offline payments.  
 Built with **Next.js (React/TS)** and **Spring Boot (Java)** following **SOLID** and **Clean Architecture** principles.
