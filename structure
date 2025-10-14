@@ -1,4 +1,4 @@
-dineflow/
+tally/
 ├─ apps/
 │  ├─ web/                     # Next.js (Customer + Console UIs)
 │  │  ├─ src/
@@ -37,7 +37,7 @@ dineflow/
 │     ├─ build.gradle.kts
 │     ├─ src/
 │     │  ├─ main/
-│     │  │  ├─ java/com/dineflow/
+│     │  │  ├─ java/com/tally/
 │     │  │  │  ├─ application/            # Use-cases (services)
 │     │  │  │  │  ├─ orders/
 │     │  │  │  │  ├─ sessions/

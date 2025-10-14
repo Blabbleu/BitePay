@@ -1,11 +1,11 @@
-# 🍽️ Tally – Dine-In Ordering & Payments Platform
+# Tally - Dine-In Ordering & Payments Platform
 
 **Tally** is a multi-tenant SaaS solution for restaurants to enable QR-code ordering, kitchen display (KDS), and online/offline payments.  
 Built with **Next.js (React/TS)** and **Spring Boot (Java)** following **SOLID** and **Clean Architecture** principles.
 
 ---
 
-## ✨ Features
+## Features
 
 - **Customer Flow**: Scan QR → Join table session → Browse menu → Add to cart → Submit orders → Pay online (Stripe, TiloPay, PayPal, BAC, etc.) or offline (cash/debit).
 - **Console (Store/Admin)**: Unified dashboard for staff, kitchen orders, payments, and session management.
@@ -16,7 +16,7 @@ Built with **Next.js (React/TS)** and **Spring Boot (Java)** following **SOLID**
 
 ---
 
-## 🏗️ Architecture
+## Architecture
 
 ```
 tally/
@@ -45,7 +45,7 @@ tally/
 
 ---
 
-## 💳 Payments
+## Payments
 
 Payments are **pluggable** via the `PaymentProvider` interface:
 
@@ -71,7 +71,7 @@ Per-tenant configs (keys, webhook secrets) are stored securely and resolved at r
 
 ---
 
-## 🛠️ Local Development
+## Local Development
 
 ### Prerequisites
 - Node.js 20+
@@ -80,8 +80,8 @@ Per-tenant configs (keys, webhook secrets) are stored securely and resolved at r
 
 ### Clone & Install
 ```bash
-git clone https://github.com/your-org/dineflow.git
-cd dineflow
+git clone https://github.com/your-org/tally.git
+cd tally
 ```
 
 ### Start services
@@ -99,14 +99,14 @@ pnpm install
 pnpm dev
 ```
 
-Visit:
+**Visit:**
 - Frontend → http://localhost:3000
 - Backend API → http://localhost:8080
 - Mailhog → http://localhost:8025
 
 ---
 
-## 📦 Database & Migrations
+## Database & Migrations
 
 - Postgres with **Row Level Security (RLS)** per tenant
 - Flyway migrations in `apps/api/src/main/resources/db/migration`
@@ -118,20 +118,20 @@ make migrate
 
 ---
 
-## ✅ Testing
+## Testing
 
 - **Unit tests**: JUnit (backend), Vitest/RTL (frontend)
 - **Integration**: Testcontainers for Postgres, WireMock for payment APIs
 - **E2E**: Playwright for customer flow (QR → cart → checkout)
 
-Run all:
+**Run all:**
 ```bash
 make test
 ```
 
 ---
 
-## 🚀 Deployment
+## Deployment
 
 - **CI/CD**: GitHub Actions workflows under `.github/workflows/`
 - **Infra**: Terraform for cloud infra, K8s manifests in `infra/k8s`
@@ -142,7 +142,7 @@ make test
 
 ---
 
-## 📖 Docs
+## Docs
 
 - `docs/ADRs` → Architecture decisions
 - `docs/api/openapi.yaml` → API spec
@@ -150,7 +150,7 @@ make test
 
 ---
 
-## 🤝 Contributing
+## Contributing
 
 1. Fork & branch from `main`
 2. Run `make dev` and verify tests pass
@@ -159,6 +159,6 @@ make test
 
 ---
 
-## 📜 License
+## License
 
-MIT © Your Company
+MIT © Byte Suite

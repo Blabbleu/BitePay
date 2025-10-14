@@ -1,6 +1,6 @@
-# Contributing to DineFlow
+# Contributing to Tally
 
-Thank you for considering contributing to DineFlow! Please follow these guidelines:
+Thank you for considering contributing to Tally! Please follow these guidelines:
 
 1. Fork the repository and create a branch for your feature or bugfix.
 2. Run `make dev` to set up a local development environment and ensure tests pass.
